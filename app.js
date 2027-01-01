@@ -1,6 +1,8 @@
 "use strict";
 if (location.protocol === "file:") location.replace("http://127.0.0.1:4173/");
 const el = id => document.getElementById(id);
+const hosted = location.hostname === "shwan595959.github.io";
+const lookupUrl = "https://dqoohpvxhhqihzygeluk.supabase.co/functions/v1/lookup";
 const make = (tag, text, className) => {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -26,7 +28,7 @@ drawSky();
 window.addEventListener("resize",drawSky);
 let demo = false;
 async function getMode() {
-  const response = await fetch("/api/mode");
+  const response = await fetch(hosted ? lookupUrl : "/api/mode");
   if (!response.ok) throw Error();
   demo = (await response.json()).demo;
   el("mode").textContent = demo ? "예시 명단" : "명단 연결됨";
@@ -70,7 +72,8 @@ async function search(event) {
   el("submit").disabled=true; el("example").disabled=true;
   el("result").hidden=true; el("notice").textContent="조회 중…";
   try {
-    const response=await fetch("/api/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name})});
+    const headers={"Content-Type":"application/json"};
+    const response=await fetch(hosted ? lookupUrl : "/api/lookup",{method:"POST",headers,body:JSON.stringify({name})});
     const data=await response.json();
     if (data.student && response.ok) {display(data);el("notice").textContent="조회 결과를 표시했어요.";}
     else {el("notice").textContent=data.message || "조회할 수 없습니다. 다시 시도해 주세요.";document.body.classList.remove("has-result");}
