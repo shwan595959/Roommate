@@ -31,7 +31,7 @@ async function getMode() {
   const response = await fetch(hosted ? lookupUrl : "/api/mode");
   if (!response.ok) throw Error();
   demo = (await response.json()).demo;
-  el("mode").textContent = demo ? "예시 명단" : "명단 연결됨";
+  el("mode").textContent = demo ? "Example Mode" : "Data Loaded";
   el("mode").hidden = false;
   el("example").hidden = !demo;
 }
@@ -49,19 +49,19 @@ function namesTable(title, candidates) {
     dot.append(make("span",dot.title,"sr"));
     cell.append(dot,document.createTextNode(person.name));
   }
-  if(!body.rows.length) body.insertRow().insertCell().textContent="후보 없음";
+  if(!body.rows.length) body.insertRow().insertCell().textContent="존재하지 않음";
   section.append(table);
   return section;
 }
 function display(data) {
   const {student,basic,earth}=data, details=el("details");
-  el("result-title").textContent=student.name+"님의 룸메이트 후보";
+  el("result-title").textContent=student.name+", 당신의 룸메이트는..";
   el("group").textContent=data.group;
-  const legend=make("p","상대 가능성　","context");
+  const legend=make("p","상대적 가능성　","context");
   for(const [key,label] of Object.entries(levels)) legend.append(make("span","","signal "+key),document.createTextNode(label+"　"));
   details.replaceChildren(legend);
-  if(!student.confirmed) details.append(namesTable("지구반이 아닌 경우",basic));
-  details.append(namesTable(student.confirmed?"지구반 룸메이트 후보":"만약 지구반이 된다면?",earth));
+  if(!student.confirmed) details.append(namesTable("나의 룸메이트는..",basic));
+  details.append(namesTable(student.confirmed?"나의 룸메이트는..":"만약 지구팸이라면?",earth));
   el("result").hidden=false;
   document.body.classList.add("has-result");
 }
@@ -70,16 +70,16 @@ async function search(event) {
   const name=el("name").value.trim();
   if (!name || el("submit").disabled) return;
   el("submit").disabled=true; el("example").disabled=true;
-  el("result").hidden=true; el("notice").textContent="조회 중…";
+  el("result").hidden=true; el("notice").textContent="Loading";
   try {
     const headers={"Content-Type":"application/json"};
     const response=await fetch(hosted ? lookupUrl : "/api/lookup",{method:"POST",headers,body:JSON.stringify({name})});
     const data=await response.json();
-    if (data.student && response.ok) {display(data);el("notice").textContent="조회 결과를 표시했어요.";}
-    else {el("notice").textContent=data.message || "조회할 수 없습니다. 다시 시도해 주세요.";document.body.classList.remove("has-result");}
-  } catch {el("notice").textContent="조회 서버에 연결할 수 없어요.";document.body.classList.remove("has-result");}
+    if (data.student && response.ok) {display(data);el("notice").textContent="Data Loaded";}
+    else {el("notice").textContent=data.message || "Retry!";document.body.classList.remove("has-result");}
+  } catch {el("notice").textContent="Server Disconnected";document.body.classList.remove("has-result");}
   finally {el("submit").disabled=false;el("example").disabled=false;}
 }
 el("search").addEventListener("submit",search);
-el("example").onclick=()=>{el("name").value="김우진";el("search").requestSubmit();};
-if (location.protocol !== "file:") getMode().catch(()=>{el("notice").textContent="조회 서버에 연결할 수 없어요.";});
+el("example").onclick=()=>{el("name").value="김수환";el("search").requestSubmit();};
+if (location.protocol !== "file:") getMode().catch(()=>{el("notice").textContent="Server Disconnected";});
