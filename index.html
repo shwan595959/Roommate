@@ -2,25 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Indicus · 지구반 조회</title>
+<meta name="color-scheme" content="dark"><title>김수환의 룸메이트 탐색기</title></title>
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="horizon" aria-hidden="true"></div>
-<header><a href="/" id="home" aria-label="Indicus 처음 화면"><span class="mark" aria-hidden="true">✦</span>Indicus</a><span class="mode" id="mode" hidden></span></header>
+<header><a href="/" id="home" aria-label="Indicus 처음 화면"><span class="mark" aria-hidden="true">■</span>김수환의 룸메이트 탐색기 V1.0</a><span class="mode" id="mode" hidden></span></header>
 <main>
 <section class="search-area" aria-labelledby="title">
 <div class="orbit-art" aria-hidden="true"><div class="orbit"></div><div class="planet"></div><div class="orbit front"></div><i></i><b>✧</b></div>
-<h1 id="title">내 주변의 지구반은?</h1>
-<p class="intro">이름순 명단에서 가까운 지구반 친구들을 찾아보세요.</p>
+<h1 id="title">나의 룸메이트는 누구인가.</h1>
+<p class="intro">이름 및 성적을 고려한 룸메이트 탐색기 V1.0</p>
 <form id="search" autocomplete="off">
-<label for="name" class="sr">학생 이름</label>
+<label for="name" class="sr">Name</label>
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.9"/><path d="m16 16 4.8 4.8"/></svg>
-<input id="name" name="name" required maxlength="80" placeholder="내 이름을 입력하세요" enterkeyhint="search" spellcheck="false" autocomplete="off">
+<input id="name" name="name" required maxlength="80" placeholder="이름 입력 ㄱㄱ" enterkeyhint="search" spellcheck="false" autocomplete="off">
 <button id="submit" aria-label="이름 조회"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
 </form>
-<button id="example" hidden>예시로 조회하기 <span aria-hidden="true">↗</span></button>
+<button id="example" hidden>ㅋㅋㅋ<span aria-hidden="true">↗</span></button>
 <p role="status" id="notice"></p>
 </section>
 <section id="result" hidden aria-labelledby="result-title"><div class="result-top"><h2 id="result-title"></h2><span id="group"></span></div><div id="details"></div></section>
