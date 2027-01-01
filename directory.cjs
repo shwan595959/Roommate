@@ -54,7 +54,7 @@ const real = () => existsSync(filename);
 function lookup(db, name) {
   const matches = db.prepare("SELECT id,cohort FROM students WHERE name=? LIMIT 2").all(name);
   if (!matches.length) return {message:"잘못 입력하신건가요?"};
-  if (matches.length > 1) return {message:"동명이인이 존재합니다. 구분자를 입력하세요.};
+  if (matches.length > 1) return {message:"동명이인이 존재합니다. 구분자를 입력하세요."};
   const {id, cohort} = matches[0];
   const list = db.prepare("SELECT * FROM students WHERE cohort=? ORDER BY id").all(cohort);
   list.sort((a,b) => collator.compare(a.name,b.name));
