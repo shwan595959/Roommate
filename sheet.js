@@ -52,7 +52,7 @@ function sources(sheets, extra, fallback) {
         const column=columns[0], confirmed=column==="지구";
         const value=tidy(row[header.indexOf("가중치")]);
         if (!confirmed && !/^[1-5]$/.test(value)) throw Error("미확정 학생의 가중치는 1~5여야 합니다.");
-        rows.push({name:tidy(row[header.indexOf(column)]),group:column==="여"?"여학생":"남학생",confirmed,probability:confirmed?100:Number(value),scale:"weight"});
+        rows.push({name:tidy(row[header.indexOf(column)]),group:column==="여"?"XX염색체":"XY염색체",confirmed,probability:confirmed?100:Number(value),scale:"weight"});
       }
       return;
     }
